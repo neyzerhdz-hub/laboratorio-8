@@ -1,0 +1,22 @@
+¿Por qué no se puede usar delay() en el loop principal de este programa?
+No se puede usar delay() porque la multiplexación requiere actualizar los displays constantemente en intervalos muy cortos. Si se usa delay(), se interrumpe ese refresco y los displays comienzan a parpadear o dejan de mostrar correctamente los números.
+
+Calcula la frecuencia de refresco si usas 4 displays con 2ms por dígito. ¿Es suficiente para evitar parpadeo?
+Tiempo total de un ciclo: 4 × 2 ms = 8 ms
+Frecuencia = 1 / 0.008 s = 125 Hz
+Sí, es suficiente para evitar parpadeo, ya que está por encima de los 60 Hz que el ojo humano percibe como continuo.
+
+Implementa la función para mostrar el dígito 'E' de error si el contador supera 99.
+
+void mostrarError() {
+  byte E = B01111001; // patrón para 'E'
+  digitalWrite(dig1, LOW);
+  digitalWrite(dig2, LOW);
+  digitalWrite(dig3, LOW);
+  digitalWrite(dig4, LOW);
+
+  mostrarSegmentos(E);
+}
+
+Investiga el chip 74HC595 (registro de desplazamiento). ¿Cómo reduciría el número de pines necesarios?
+El 74HC595 permite controlar múltiples salidas utilizando solo 3 pines del Arduino (datos, reloj y latch). De esta manera se pueden manejar varios segmentos o displays sin ocupar muchos pines digitales, reduciendo el cableado y facilitando la expansión del sistema.
